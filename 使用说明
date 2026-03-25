@@ -1,0 +1,24 @@
+使用说明：
+一. 运行图片序列：
+运行kitti数据集：
+cd /home/slam/modified_YOLO_ORB_SLAM3/
+./Examples/Stereo/stereo_kitti Vocabulary/ORBvoc.txt Examples/Stereo/KITTI04-12.yaml /home/slam/datasets/04
+
+
+运行tum数据集：
+cd /home/slam/modified_YOLO_ORB_SLAM3/
+./Examples/RGB-D/rgbd_tum Vocabulary/ORBvoc.txt Examples/RGB-D/TUM1.yaml /home/slam/datasets/rgbd_dataset_freiburg3_walking_xyz /home/slam/datasets/rgbd_dataset_freiburg3_walking_xyz/association.txt
+
+
+二. 运行相机或者bag
+
+运行bag：
+cd /home/slam/modified_YOLO_ORB_SLAM3/Examples/ROS/YOLO_ORB_SLAM3_modified
+rosrun YOLO_ORB_SLAM3_modified RGBD ../../../Vocabulary/ORBvoc.txt  TUM1.yaml
+
+
+发布bag:
+cd /home/slam/datasets
+rosbag play rgbd_dataset_freiburg3_walking_xyz.bag
+
+修改/home/slam/modified_YOLO_ORB_SLAM3/Examples/ROS/YOLO_ORB_SLAM3_modified/src/ros_rgbd.cc 文件中的66-67行订阅的话题就可以跑相机
